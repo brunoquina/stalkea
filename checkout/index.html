@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+
+    <!-- Meta Pixel Code -->
+    <script>
+      !function(f,b,e,v,n,t,s)
+      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+      n.queue=[];t=b.createElement(e);t.async=!0;
+      t.src=v;s=b.getElementsByTagName(e)[0];
+      s.parentNode.insertBefore(t,s)}(window, document,'script',
+      'https://connect.facebook.net/en_US/fbevents.js');
+      fbq('init', '979548064598952');
+      fbq('track', 'PageView');
+      fbq('track', 'InitiateCheckout');
+    </script>
+
+    <noscript>
+      <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=979548064598952&ev=PageView&noscript=1" />
+    </noscript>
+    <!-- End Meta Pixel Code -->
+
+    <title>Stalkea.ai - Acesso VIP</title>
+
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://unpkg.com" />
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+      :root {
+        --font-inter: "Inter", sans-serif;
+        --primary-purple: #4a37b6;
+        --primary-purple-light: #ab58f4;
+        --primary-gradient: linear-gradient(135deg, #4a37b6 0%, #ab58f4 100%);
+        --bg-dark: #040607;
+        --bg-card: #07090ae6;
+        --border-light: rgba(255, 255, 255, 0.06);
+        --border-purple: rgba(171, 88, 244, 0.3);
+      }
+
+      body {
+        font-family: var(--font-inter);
+        background-color: var(--bg-dark);
+        color: #fff;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .text-gradient,
+      .gradient-text {
+        background: var(--primary-gradient);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .bg-gradient-btn {
+        background: var(--primary-gradient);
+        box-shadow: 0 0 25px rgba(171, 88, 244, 0.4);
+        transition: transform 0.2s, box-shadow 0.2s;
+      }
+
+      .bg-gradient-btn:active {
+        transform: scale(0.97);
+        box-shadow: 0 0 15px rgba(171, 88, 244, 0.3);
+      }
+
+      .card-main {
+        background: var(--bg-card);
+        border: 1px solid var(--border-light);
+        border-radius: 24px;
+      }
+
+      .card-feature-wrapper {
+        background: var(--bg-card);
+        border: 1px solid var(--border-light);
+        border-radius: 24px;
+      }
+
+      .avatar-border {
+        background: linear-gradient(
+          45deg,
+          #f09433 0%,
+          #e6683c 25%,
+          #dc2743 50%,
+          #cc2366 75%,
+          #bc1888 100%
+        );
+        padding: 3px;
+        border-radius: 50%;
+      }
+
+      #matrix-canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+        opacity: 0.15;
+        pointer-events: none;
+      }
+
+      .media-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 8px;
+      }
+
+      .media-item {
+        position: relative;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #111;
+        aspect-ratio: 1;
+      }
+
+      .media-item.large {
+        grid-column: span 2;
+        grid-row: span 2;
+      }
+
+      .media-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(9px);
+        opacity: 0.8;
+      }
+
+      .media-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .sticky-footer {
+        background: #111316;
+        border-top: 1px solid var(--border-light);
+        border-top-left-radius: 20px;
+        border-top-right-radius: 20px;
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.8);
+      }
+
+      details > summary {
+        list-style: none;
+      }
+
+      details > summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .pricing-box {
+        border: 1px solid var(--border-purple);
+        background: linear-gradient(
+          180deg,
+          rgba(74, 55, 182, 0.05) 0%,
+          rgba(171, 88, 244, 0.02) 100%
+        );
+      }
+    </style>
+  </head>
+
+  <body class="relative pb-32">
+
+    <main class="max-w-[420px] mx-auto px-5 pt-12">
+      <div class="flex flex-col items-center justify-center mb-6">
+        <img
+          src="https://stalkeapp.online/images/logos/logo-vert-transparente.png"
+          alt="Stalkea.ai"
+          class="h-14 object-contain opacity-90"
+        />
+      </div>
+
+      <h1 class="text-3xl font-black text-center leading-tight mb-8">
+        A maior ferramenta <br />
+        de <span class="text-gradient">Stalker</span> do Brasil
+      </h1>
+
+      <div class="card-main p-6 mb-8 shadow-2xl">
+        <div class="flex items-center gap-4 mb-6">
+          <div class="avatar-border shrink-0">
+            <div class="bg-black p-1 rounded-full">
+              <img
+                id="checkout-avatar"
+                src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"
+                alt="Perfil"
+                class="w-20 h-20 rounded-full object-cover opacity-0 transition-opacity duration-500 bg-zinc-900"
+              />
+            </div>
+          </div>
+
+          <div>
+            <h2 id="checkout-fullname" class="text-xl font-bold leading-tight">
+              Carregando...
+            </h2>
+            <p id="checkout-username" class="text-gray-400 text-sm">@usuario</p>
+          </div>
+        </div>
+
+        <div class="flex justify-between px-2 mb-6">
+          <div class="text-center">
+            <div id="checkout-posts" class="font-bold text-lg">0</div>
+            <div class="text-xs text-gray-500">posts</div>
+          </div>
+
+          <div class="text-center">
+            <div id="checkout-followers" class="font-bold text-lg">0</div>
+            <div class="text-xs text-gray-500">seguidores</div>
+          </div>
+
+          <div class="text-center">
+            <div id="checkout-following" class="font-bold text-lg">0</div>
+            <div class="text-xs text-gray-500">seguindo</div>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="card-main p-5 text-center mb-8 border-[rgba(171,88,244,0.3)] bg-gradient-to-b from-[rgba(171,88,244,0.08)] to-transparent"
+      >
+        <p class="font-bold text-sm mb-1">Espionagem 100% finalizada! 🥳</p>
+        <p class="text-xs text-gray-300">
+          Adquira seu acesso VIP e tenha<br />acesso imediatamente a:
+        </p>
+      </div>
+
+      <div class="flex justify-center mb-8">
+        <i data-lucide="arrow-down" class="text-gray-400 w-6 h-6 animate-bounce"></i>
+      </div>
+
+      <div class="card-feature-wrapper p-6 mb-8 space-y-10 shadow-2xl">
+        <div>
+          <div class="flex items-center gap-3 mb-2 justify-center">
+            <i data-lucide="smartphone" class="text-[#ab58f4] w-5 h-5"></i>
+            <h3 class="font-bold text-lg">
+              Veja Mídias de <span class="target-name-disp">usuário</span>
+            </h3>
+          </div>
+
+          <p class="text-xs text-gray-400 text-center mb-4">
+            Veja todas as mídias recebidas e<br />enviadas, incluindo itens apagados.
+          </p>
+
+          <div class="media-grid">
+            <div class="media-item large">
+              <img src="https://stalkeapp.online/images/screenshots/fotoblur1.jpg" />
+              <div class="media-overlay">
+                <i data-lucide="lock" class="text-white/60 w-8 h-8"></i>
+              </div>
+            </div>
+
+            <div class="media-item">
+              <img src="https://stalkeapp.online/images/screenshots/cf1.png" />
+              <div class="media-overlay">
+                <i data-lucide="lock" class="text-white/60 w-6 h-6"></i>
+              </div>
+            </div>
+
+            <div class="media-item">
+              <img src="https://stalkeapp.online/images/screenshots/cf2.png" />
+              <div class="media-overlay">
+                <i data-lucide="lock" class="text-white/60 w-6 h-6"></i>
+              </div>
+            </div>
+
+            <div class="media-item">
+              <img src="https://stalkeapp.online/images/screenshots/nudes1-chat1.jpg" />
+              <div class="media-overlay">
+                <i data-lucide="lock" class="text-white/60 w-6 h-6"></i>
+              </div>
+            </div>
+
+            <div class="media-item">
+              <img src="https://stalkeapp.online/images/screenshots/nudes1-chat2.jpg" />
+              <div class="media-overlay">
+                <i data-lucide="lock" class="text-white/60 w-6 h-6"></i>
+              </div>
+            </div>
+
+            <div class="media-item">
+              <img src="https://stalkeapp.online/images/screenshots/pack1.1.chat2.png" />
+              <div class="media-overlay">
+                <i data-lucide="lock" class="text-white/60 w-6 h-6"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-white/5" />
+
+        <div>
+          <div class="flex items-center gap-3 mb-2 justify-center">
+            <i data-lucide="map-pin" class="text-[#ab58f4] w-5 h-5"></i>
+            <h3 class="font-bold text-lg">Localização em tempo real</h3>
+          </div>
+
+          <p class="text-xs text-gray-400 text-center mb-4">
+            Veja onde <span class="target-name-disp">usuário</span> está agora,<br />
+            e os últimos locais por onde passou.
+          </p>
+
+          <div class="bg-[#111] rounded-2xl overflow-hidden border border-white/5">
+            <div
+              class="h-32 bg-[url('https://stalkeapp.online/images/screenshots/fundomaps.png')] bg-cover bg-center relative"
+            >
+              <div class="absolute inset-0 flex items-center justify-center">
+                <img
+                  id="checkout-map-avatar"
+                  src="https://stalkeapp.online/images/avatars/avatar-depoimento-1.jpg"
+                  class="w-14 h-14 rounded-full border-4 border-[#ab58f4] shadow-xl object-cover"
+                />
+              </div>
+            </div>
+
+            <div class="p-4 flex items-center justify-between bg-[#15171a]">
+              <div>
+                <div class="font-bold text-sm">Localização Atual</div>
+                <div id="checkout-map-username" class="text-xs text-gray-500">
+                  @usuario
+                </div>
+              </div>
+
+              <button
+                class="bg-[#1f2226] text-white text-xs px-6 py-2 rounded-lg font-bold border border-white/5"
+              >
+                Ver
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-white/5" />
+
+        <div>
+          <div class="flex items-center gap-3 mb-2 justify-center">
+            <i data-lucide="eye" class="text-[#ab58f4] w-5 h-5"></i>
+            <h3 class="font-bold text-lg">Stories e posts ocultos</h3>
+          </div>
+
+          <p class="text-xs text-gray-400 text-center mb-4">
+            Veja stories de "Melhores Amigos" e<br />
+            posts que <span class="target-name-disp">usuário</span> ocultou de você.
+          </p>
+
+          <div class="flex gap-3">
+            <div class="flex-1 aspect-[9/16] bg-[#111] rounded-xl overflow-hidden relative border border-white/5">
+              <img
+                src="https://stalkeapp.online/images/screenshots/cf1.png"
+                class="w-full h-full object-cover filter blur-[8px] opacity-60"
+              />
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <i data-lucide="lock" class="text-white w-6 h-6 mb-2"></i>
+                <span class="text-[10px] text-white font-medium">Conteúdo restrito</span>
+              </div>
+            </div>
+
+            <div class="flex-1 aspect-[9/16] bg-[#111] rounded-xl overflow-hidden relative border border-white/5">
+              <img
+                src="https://stalkeapp.online/images/screenshots/cf2.png"
+                class="w-full h-full object-cover filter blur-[8px] opacity-60"
+              />
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <i data-lucide="lock" class="text-white w-6 h-6 mb-2"></i>
+                <span class="text-[10px] text-white font-medium">Conteúdo restrito</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <hr class="border-white/5" />
+
+        <div>
+          <div class="flex items-center gap-3 mb-2 justify-center">
+            <i data-lucide="message-circle" class="text-[#00A1E0] w-5 h-5"></i>
+            <h3 class="font-bold text-lg">Mensagens do Direct</h3>
+          </div>
+
+          <p class="text-xs text-gray-400 text-center mb-4">
+            Veja literalmente todas as mensagens de<br />
+            <span class="target-name-disp">usuário</span>, incluindo mensagens temporárias.
+          </p>
+
+          <div class="bg-[#0f1115] border border-white/5 rounded-2xl overflow-hidden">
+            <div class="p-3 flex items-center justify-between border-b border-white/5">
+              <div class="flex items-center gap-3">
+                <img
+                  id="checkout-dm-avatar"
+                  src="https://stalkeapp.online/images/avatars/avatar-depoimento-1.jpg"
+                  class="w-9 h-9 rounded-full object-cover"
+                />
+
+                <div>
+                  <div id="checkout-dm-fullname" class="text-sm font-bold leading-tight">
+                    Usuário
+                  </div>
+
+                  <div class="text-[10px] text-[#00d084] flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 bg-[#00d084] rounded-full"></span>
+                    online
+                  </div>
+                </div>
+              </div>
+
+              <div class="flex gap-3 text-gray-300">
+                <i data-lucide="phone" class="w-4 h-4"></i>
+                <i data-lucide="video" class="w-4 h-4"></i>
+              </div>
+            </div>
+
+            <div class="p-4 bg-[#0a0c0f] min-h-[100px] flex items-end">
+              <div class="bg-[#1f2226] text-white text-xs px-4 py-3 rounded-2xl rounded-bl-sm max-w-[85%] border border-white/5">
+                E aí, bora ver tudo do Instagram de
+                <span class="target-name-disp">usuário</span>?
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex justify-center mb-8">
+        <i data-lucide="arrow-down" class="text-gray-400 w-6 h-6 animate-bounce"></i>
+      </div>
+
+      <div class="card-feature-wrapper p-6 mb-8 shadow-2xl">
+        <div class="flex flex-col items-center justify-center mb-6 text-center">
+          <img
+            src="https://stalkeapp.online/images/logos/logo-vert-transparente.png"
+            alt="Stalkea.ai"
+            class="h-12 object-contain opacity-90"
+          />
+        </div>
+
+        <h3 class="text-center font-bold text-lg mb-6 leading-snug">
+          Com o <span class="gradient-text font-black">STALKEA.AI</span> você vai ter<br />
+          acesso completo ao Instagram<br />
+          de <span class="target-name-disp">usuário</span> por apenas:
+        </h3>
+
+        <div class="pricing-box rounded-2xl p-5 text-center mb-6">
+          <p class="text-gray-500 text-sm line-through mb-1">De: R$ 279,90</p>
+          <div class="text-5xl font-black text-[#ab58f4] mb-3">
+            R$ 37<span class="text-2xl">,00</span>
+          </div>
+
+          <div class="flex items-center justify-center gap-4 text-[10px] text-gray-400 flex-wrap">
+            <span class="flex items-center gap-1">
+              <i data-lucide="check" class="w-3 h-3 text-[#ab58f4]"></i>
+              Pagamento seguro
+            </span>
+
+            <span class="flex items-center gap-1">
+              <i data-lucide="check" class="w-3 h-3 text-[#ab58f4]"></i>
+              30 dias de garantia
+            </span>
+          </div>
+        </div>
+
+        <ul class="space-y-3 mb-8">
+          <li class="flex items-center gap-3 p-3 bg-[#111] border border-white/5 rounded-xl text-xs">
+            <i data-lucide="check" class="text-[#ab58f4] w-4 h-4 shrink-0"></i>
+            Todas as mensagens do direct de
+            <span class="target-name-disp">usuário</span>
+          </li>
+
+          <li class="flex items-center gap-3 p-3 bg-[#111] border border-white/5 rounded-xl text-xs">
+            <i data-lucide="check" class="text-[#ab58f4] w-4 h-4 shrink-0"></i>
+            Todas as fotos sem censura, incluindo apagadas
+          </li>
+
+          <li class="flex items-center gap-3 p-3 bg-[#111] border border-white/5 rounded-xl text-xs">
+            <i data-lucide="check" class="text-[#ab58f4] w-4 h-4 shrink-0"></i>
+            Localização em tempo real e locais que esteve
+          </li>
+
+          <li class="flex items-center gap-3 p-3 bg-[#111] border border-white/5 rounded-xl text-xs">
+            <i data-lucide="check" class="text-[#ab58f4] w-4 h-4 shrink-0"></i>
+            Alerta sempre que
+            <span class="target-name-disp">usuário</span>
+            interagir com alguém
+          </li>
+
+          <li class="flex items-center gap-3 p-3 bg-[#111] border border-white/5 rounded-xl text-xs">
+            <i data-lucide="check" class="text-[#ab58f4] w-4 h-4 shrink-0"></i>
+            2 bônus surpresa avaliados em R$120,00
+          </li>
+        </ul>
+
+        <a
+          href="https://pay.instastalker.online/a9ArZMMxVOQZ7xj"
+          class="w-full bg-gradient-btn text-white py-5 rounded-2xl flex flex-col items-center justify-center gap-1 relative overflow-hidden group block hover:text-white"
+        >
+          <span class="font-black text-lg uppercase tracking-wide">
+            Acessar tudo agora mesmo
+          </span>
+          <span class="text-[10px] font-medium opacity-80">
+            Acesso liberado em até 2 minutos
+          </span>
+          <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+        </a>
+      </div>
+
+      <div class="flex justify-center mb-8">
+        <i data-lucide="arrow-down" class="text-[#ab58f4] w-6 h-6"></i>
+      </div>
+
+      <div class="card-feature-wrapper p-6 mb-8">
+        <h2 class="text-xl font-bold text-center mb-6 leading-snug">
+          Veja o que falam as pessoas<br />
+          que usam o <span class="gradient-text font-black ml-1">STALKEA.AI</span>
+        </h2>
+
+        <div id="testimonial-container" class="transition-opacity duration-300">
+          <div class="bg-[#111] border border-white/5 p-5 rounded-2xl mb-4">
+            <div class="flex items-center gap-3 mb-3">
+              <img
+                src="https://stalkeapp.online/images/avatars/avatar-depoimento-1.jpg"
+                class="w-10 h-10 rounded-full object-cover"
+              />
+              <div>
+                <div class="font-bold text-sm">Marcosvianad</div>
+                <div class="text-[10px] text-gray-500">3h</div>
+              </div>
+            </div>
+
+            <p class="text-xs text-gray-300 leading-relaxed">
+              Achei q era golpe mas testei msm assim. Paguei, em 3 min recebi o
+              acesso. Tava tudo lá: directs, fotos q ele apagava, até a
+              localização funcionou. Valeu cada centavo.
+            </p>
+          </div>
+        </div>
+
+        <div id="testimonial-dots" class="flex justify-center gap-2">
+          <div class="w-6 h-1.5 rounded-full bg-[#ab58f4] transition-all cursor-pointer"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-gray-600 transition-all cursor-pointer"></div>
+          <div class="w-1.5 h-1.5 rounded-full bg-gray-600 transition-all cursor-pointer"></div>
+        </div>
+      </div>
+
+      <div class="bg-[#2a0e10] border border-[#ff4d4d]/30 p-4 rounded-xl flex gap-3 items-start mb-8 text-[#ff6b6b]">
+        <i data-lucide="alert-triangle" class="w-5 h-5 shrink-0 mt-0.5"></i>
+        <p class="text-xs leading-relaxed">
+          As informações acessadas são
+          <span class="font-bold">extremamente sensíveis</span>. Use com responsabilidade.
+        </p>
+      </div>
+
+      <div class="card-feature-wrapper p-6 mb-8">
+        <h2 class="text-xl font-bold text-center mb-6">Perguntas Frequentes</h2>
+
+        <div class="space-y-3">
+          <details class="bg-[#111] border border-white/5 rounded-xl group cursor-pointer">
+            <summary class="p-4 flex justify-between items-center text-sm font-bold">
+              A ferramenta realmente funciona?
+              <i data-lucide="plus" class="text-[#ab58f4] w-4 h-4 group-open:hidden"></i>
+              <i data-lucide="minus" class="text-[#ab58f4] w-4 h-4 hidden group-open:block"></i>
+            </summary>
+            <div class="p-4 pt-0 text-xs text-gray-400">
+              Sim! Utilizamos tecnologias avançadas e proxy invisível.
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <div class="bg-[rgba(0,208,132,0.05)] border border-[rgba(0,208,132,0.2)] rounded-2xl p-6 text-center shadow-[0_0_30px_rgba(0,208,132,0.05)]">
+        <div class="flex justify-center items-center gap-2 mb-3 text-[#00d084]">
+          <i data-lucide="shield-check" class="w-6 h-6"></i>
+          <h3 class="font-bold text-lg">Garantia de 30 Dias</h3>
+        </div>
+
+        <p class="text-xs text-gray-400 leading-relaxed max-w-[280px] mx-auto">
+          Teste sem risco! Se não gostar ou por algum motivo não se adaptar,
+          devolvemos 100% do seu dinheiro.
+        </p>
+      </div>
+    </main>
+
+    <div class="sticky-footer fixed bottom-0 left-0 w-full z-50 p-4 pb-6">
+      <div class="max-w-[420px] mx-auto flex items-center justify-between gap-4">
+        <div class="flex-1">
+          <h4 class="font-black text-sm text-white mb-1">
+            Finalize sua compra agora!
+          </h4>
+          <p class="text-[10px] text-gray-300 leading-tight">
+            Não saia ou recarregue essa página, a espionagem não pode ser
+            realizada novamente.
+          </p>
+        </div>
+
+        <a
+          href="https://pay.instastalker.online/a9ArZMMxVOQZ7xj"
+          class="bg-gradient-btn text-white text-[11px] font-bold py-3 px-5 rounded-xl whitespace-nowrap shrink-0 inline-block text-center hover:text-white"
+        >
+          Desbloquear<br />Acesso Agora
+        </a>
+      </div>
+    </div>
+
+    <script>
+      lucide.createIcons();
+    </script>
+
+    <script src="./app.js"></script>
+
+    <script>
+      const username = localStorage.getItem('stalkea_username') || 'usuario';
+      const fullName = localStorage.getItem('stalkea_full_name') || username;
+      const avatar = localStorage.getItem('stalkea_avatar') || '';
+      const posts = localStorage.getItem('stalkea_posts') || '0';
+      const followers = localStorage.getItem('stalkea_followers') || '0';
+      const following = localStorage.getItem('stalkea_following') || '0';
+
+      function formatNumber(num) {
+        num = parseInt(num);
+
+        if (isNaN(num)) return '0';
+
+        if (num >= 1000000) {
+          return (num / 1000000).toFixed(1).replace('.', ',') + ' mi';
+        }
+
+        if (num >= 1000) {
+          return num.toLocaleString('pt-BR');
+        }
+
+        return String(num);
+      }
+
+      function setText(id, value) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      }
+
+      function setImage(id, url) {
+        const el = document.getElementById(id);
+        if (!el) return;
+
+        el.onerror = () => {
+          el.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName || username)}&background=7b52d9&color=fff&size=256`;
+          el.style.opacity = '1';
+        };
+
+        if (url) {
+          el.src = `/777/app/api/image.php?url=${encodeURIComponent(url)}`;
+        } else {
+          el.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(fullName || username)}&background=7b52d9&color=fff&size=256`;
+        }
+
+        el.style.opacity = '1';
+      }
+
+      setText('checkout-fullname', fullName);
+      setText('checkout-username', `@${username}`);
+      setText('checkout-posts', formatNumber(posts));
+      setText('checkout-followers', formatNumber(followers));
+      setText('checkout-following', formatNumber(following));
+      setText('checkout-map-username', `@${username}`);
+      setText('checkout-dm-fullname', fullName);
+
+      document.querySelectorAll('.target-name-disp').forEach(el => {
+        el.textContent = username;
+      });
+
+      document.querySelectorAll('.target-user-disp').forEach(el => {
+        el.textContent = `@${username}`;
+      });
+
+      setImage('checkout-avatar', avatar);
+      setImage('checkout-map-avatar', avatar);
+      setImage('checkout-dm-avatar', avatar);
+    </script>
+  </body>
+</html>

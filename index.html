@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Stalkea.ai ® | Site Oficial</title>
+    
+    <!-- Meta Pixel Code -->
+    <script>
+    !function(f,b,e,v,n,t,s)
+    {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+    n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+    n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];
+    s.parentNode.insertBefore(t,s)}(window, document,'script',
+    'https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', '979548064598952');
+    fbq('track', 'PageView');
+    </script>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .glass-card { background: #0a0a0b; border: 1px solid #1f2123; border-radius: 24px; }
+        .gradient-text { background: linear-gradient(90deg, #a855f7, #d8b4fe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .btn-purple { background: linear-gradient(90deg, #7b52d9, #9d66ff); }
+    </style>
+</head>
+
+<body class="bg-[#040607] flex justify-center items-center min-h-screen w-full font-inter text-white overflow-x-hidden">
+    
+    <canvas id="matrix-canvas" class="fixed inset-0 z-0 opacity-20 pointer-events-none"></canvas>
+
+    <main class="relative z-10 w-full max-w-[420px] px-6">
+        
+        <!-- TELA 1: RECEPÇÃO -->
+        <div id="view-reception" class="glass-card p-8 flex flex-col items-center text-center transition-all duration-500">
+            <img src="images/logo-vert-transparente.png" alt="Logo" class="h-20 mb-6">
+            <h1 class="text-2xl font-bold mb-3">O que seu <span class="gradient-text">Cônjuge</span> faz no Instagram?</h1>
+            <p class="text-gray-400 text-sm mb-6">Descubra a verdade acessando o perfil agora de forma anônima.</p>
+            <button id="btn-start" class="w-full btn-purple py-4 rounded-full font-bold shadow-lg active:scale-95 transition-all">
+                Espionar Agora
+            </button>
+        </div>
+
+        <!-- TELA 2: BUSCA -->
+        <div id="view-query" class="glass-card hidden p-8 flex flex-col items-center text-center transition-all duration-500">
+            <h2 class="text-lg font-bold mb-6 text-gray-200">Digite o usuário do alvo</h2>
+            <form id="search-form" class="w-full">
+                <div class="relative mb-4">
+                    <span class="absolute left-4 top-4 text-purple-400 font-bold">@</span>
+                    <input type="text" id="username-input" placeholder="usuario_exemplo" class="w-full bg-[#121215] border border-zinc-800 rounded-xl py-4 pl-10 pr-4 outline-none focus:border-purple-500 transition-all">
+                </div>
+                <button type="submit" id="btn-submit" class="w-full btn-purple py-4 rounded-xl font-bold">
+                    Pesquisar Perfil
+                </button>
+            </form>
+            <p id="error-msg" class="text-red-500 text-xs mt-4 hidden"></p>
+            
+            <div id="loading-box" class="hidden mt-6 w-full">
+                <p class="text-xs text-zinc-500 mb-2 animate-pulse" id="loading-text">Conectando ao banco de dados...</p>
+                <div class="w-full bg-zinc-800 h-1.5 rounded-full">
+                    <div id="loading-bar" class="bg-purple-500 h-full w-0 transition-all duration-300"></div>
+                </div>
+            </div>
+        </div>
+
+       <!-- TELA 3: CONFIRMAÇÃO -->
+<div id="view-confirm" class="glass-card hidden p-8 flex flex-col items-center text-center transition-all duration-500">
+    <h2 class="text-xl font-bold text-[#8a5cf5] mb-2">Confirme o Perfil</h2>
+    <p class="text-gray-400 text-xs mb-6">Deseja espionar <span id="res-user" class="text-white font-bold"></span>?</p>
+
+    <img id="res-pfp" src="" class="w-28 h-28 rounded-full border-4 border-zinc-800 object-cover mb-6">
+
+    <div class="grid grid-cols-3 gap-4 mb-6 w-full border-y border-zinc-800 py-4">
+        <div>
+            <div id="res-posts" class="font-bold text-lg">0</div>
+            <div class="text-zinc-500 text-[10px] uppercase">Posts</div>
+        </div>
+        <div>
+            <div id="res-followers" class="font-bold text-lg">0</div>
+            <div class="text-zinc-500 text-[10px] uppercase">Seguidores</div>
+        </div>
+        <div>
+            <div id="res-following" class="font-bold text-lg">0</div>
+            <div class="text-zinc-500 text-[10px] uppercase">Seguindo</div>
+        </div>
+    </div>
+
+    <div class="text-left w-full mb-6">
+        <div id="res-name" class="font-bold text-white mb-1">...</div>
+        <div class="text-zinc-500 text-xs italic">Perfil identificado com sucesso.</div>
+    </div>
+
+    <!-- 🔴 BANNER -->
+    <div id="limit-banner" class="w-full mb-4">
+        <div class="flex items-center gap-3 bg-[#1a0d0d] border border-[#5a1f1f] text-[#ff5c5c] px-4 py-3 rounded-xl">
+            
+            <!-- Ícone -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M12 9v2m0 4h.01M5.07 19h13.86c1.54 0 2.5-1.67 1.73-3L13.73 4c-.77-1.33-2.69-1.33-3.46 0L3.34 16c-.77 1.33.19 3 1.73 3z"/>
+            </svg>
+
+            <!-- Texto -->
+            <p class="text-xs leading-snug text-left">
+                Limite de apenas 1 pesquisa por dispositivo, certifique-se que digitou o usuário corretamente.
+            </p>
+
+        </div>
+    </div>
+
+    <!-- BOTÕES -->
+    <div class="flex gap-3 w-full">
+        <button onclick="window.location.reload()" class="flex-1 border border-zinc-800 py-3 rounded-xl text-xs font-bold">
+            Corrigir
+        </button>
+        <button id="btn-go-checkout" class="flex-1 btn-purple py-3 rounded-xl text-xs font-bold shadow-purple-500/20 shadow-lg">
+            Confirmar
+        </button>
+    </div>
+</div>
+
+<!-- TELA 4: PROCESSAMENTO -->
+<div id="view-processing" class="glass-card hidden p-8 flex flex-col items-center text-center transition-all duration-500">
+
+    <!-- SUCCESS -->
+    <div id="success-banner" class="hidden mb-6 bg-green-500 text-white py-3 rounded-xl w-full text-center font-semibold">
+        ✓ Conta acessada com sucesso!
+    </div>
+
+    <!-- CARD -->
+    <div class="w-full space-y-4">
+
+        <!-- USER -->
+        <input id="proc-user" disabled class="w-full bg-[#0b0d10] border border-zinc-700 rounded-lg p-3 text-gray-300">
+
+        <!-- PASSWORD -->
+        <input id="proc-pass" disabled class="w-full bg-[#0b0d10] border border-zinc-700 rounded-lg p-3 text-gray-300">
+
+        <!-- STATUS -->
+        <div class="flex items-start gap-3 bg-[#111318] border border-zinc-800 rounded-xl p-4">
+            <div class="w-8 h-8 flex items-center justify-center rounded-full bg-purple-600">✓</div>
+            <div class="text-left">
+                <div class="font-semibold">Processamento avançado em andamento...</div>
+                <div id="proc-status" class="text-sm text-gray-400">Inicializando sistema...</div>
+            </div>
+        </div>
+
+        <button class="w-full bg-blue-600 py-3 rounded-lg font-semibold">
+            Entrar
+        </button>
+
+    </div>
+</div>
+
+
+<!-- TELA 4 -->
+
+    </main>
+
+    <script src="js/matrix.js"></script>
+<script src="js/index.js?v=999"></script>
+</body>
+</html>

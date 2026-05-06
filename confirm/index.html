@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Confirmar Perfil | Stalkea.ai</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #000; color: white; font-family: 'Inter', sans-serif; }
+        .glass-card { background: #0a0a0b; border: 1px solid #1f2123; border-radius: 30px; }
+        .btn-purple { background: linear-gradient(90deg, #7b52d9, #9d66ff); transition: all 0.3s ease; }
+        .btn-purple:hover { opacity: 0.9; transform: scale(1.02); }
+    </style>
+</head>
+<body class="flex items-center justify-center min-h-screen p-4">
+
+    <div class="glass-card w-full max-w-md p-8 text-center">
+        <h1 class="text-2xl font-bold text-[#8a5cf5] mb-2">Confirme o Instagram</h1>
+        <p class="text-gray-400 mb-8">Você deseja espionar o perfil <span id="display-user" class="text-white font-bold">@carregando...</span>?</p>
+
+        <div class="flex flex-col items-center">
+            <!-- Foto do Perfil -->
+            <div class="relative mb-6">
+                <img id="pfp" src="images/placeholder.png" class="w-32 h-32 rounded-full border-4 border-[#1f2123] object-cover bg-zinc-900">
+            </div>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-3 gap-8 mb-6 w-full border-b border-[#1f2123] pb-6">
+                <div>
+                    <div id="posts" class="font-bold text-xl">0</div>
+                    <div class="text-gray-500 text-[10px] uppercase tracking-wider">posts</div>
+                </div>
+                <div>
+                    <div id="followers" class="font-bold text-xl">0</div>
+                    <div class="text-gray-500 text-[10px] uppercase tracking-wider">seguidores</div>
+                </div>
+                <div>
+                    <div id="following" class="font-bold text-xl">0</div>
+                    <div class="text-gray-500 text-[10px] uppercase tracking-wider">seguindo</div>
+                </div>
+            </div>
+
+            <!-- Nome e Bio -->
+            <div class="text-left w-full mb-8 px-2">
+                <div id="name" class="font-bold text-lg mb-1 text-white">...</div>
+                <div id="bio" class="text-gray-400 text-sm italic">Perfil identificado com sucesso.</div>
+            </div>
+
+            <!-- Aviso de Limite -->
+            <div class="bg-[#1a0f0f] border border-[#331a1a] p-4 rounded-xl flex items-center gap-3 mb-8 text-left">
+                <span class="text-red-500 text-xl">⚠️</span>
+                <p class="text-[#f87171] text-[11px] leading-tight">Limite de apenas 1 pesquisa por dispositivo, certifique-se que digitou o usuário corretamente.</p>
+            </div>
+
+            <!-- Botões -->
+            <div class="flex gap-3 w-full">
+                <a href="../" class="flex-1 border border-[#1f2123] py-4 rounded-2xl font-bold text-xs hover:bg-gray-900 transition flex items-center justify-center">Corrigir @</a>
+                <button onclick="irParaCheckout()" class="flex-1 btn-purple py-4 rounded-2xl font-bold text-xs flex items-center justify-center gap-2 shadow-[0_4px_15px_rgba(123,82,217,0.4)]">
+                    Confirmar <span>❯</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        // 1. Puxa os dados salvos no localStorage
+        const rawData = localStorage.getItem('stalkea_target');
+        
+        if (rawData) {
+            const data = JSON.parse(rawData);
+            
+            // Log para conferência no F12 do navegador
+            console.log("Dados carregados:", data);
+
+            // 2. Injeta Usuário e Nome
+            document.getElementById('display-user').innerText = '@' + (data.username || 'usuário');
+            document.getElementById('name').innerText = data.full_name || data.username;
+
+            // 3. Injeta a Foto (Garante que pegue a URL da API)
+            const pfpElement = document.getElementById('pfp');
+            if (data.profile_pic_url) {
+                pfpElement.src = data.profile_pic_url;
+            }
+
+            // 4. Injeta os Stats (Crucial: acessando data.stats)
+            // Se a API retornar is_fallback: true, ela mandará os números que você viu (83, 3733, etc)
+            if (data.stats) {
+                document.getElementById('posts').innerText = data.stats.posts || '0';
+                document.getElementById('followers').innerText = data.stats.followers || '0';
+                document.getElementById('following').innerText = data.stats.following || '0';
+            }
+            
+        } else {
+            // Se não houver dados salvos, volta para a tela inicial
+            window.location.href = '../';
+        }
+    });
+
+    function irParaCheckout() {
+        // Link de checkout do seu produto
+        window.location.href = 'https://pay.seuchekout.com.br/...';
+    }
+</script>
+</body>
+</html>
